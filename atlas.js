@@ -246,7 +246,7 @@ function show(y){
  $('year').setAttribute('aria-label',fmt(year)+'、年を入力');
  $('period').textContent=(year<0?'紀元前':'西暦')+'　/　'+(year<500?'古代':year<1500?'中世':year<1800?'近世':year<1945?'近代':'現代');
  const ch=chapters.filter(c=>year>=c[0]).at(-1);
- $('chapter').textContent='動画で見る · '+ch[2];
+ $('chapter').textContent='外部動画：'+ch[2];
  $('video').href='https://www.youtube.com/watch?v=F8136y_gFJ4&t='+ch[3]+'s';
  active=ROWS.filter(r=>year>=r[1]&&year<=r[2]).sort((a,b)=>b[3]-a[3]);
  $('count').textContent=active.length;
