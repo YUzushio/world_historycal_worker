@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1620">
+<title>時の地図帳 | 世界史5400年</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./earth.webp" as="image">
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" class="mark" aria-hidden="true"><circle cx="22" cy="22" r="17"/><ellipse cx="22" cy="22" rx="9" ry="17" transform="rotate(25 22 22)"/><path d="M6 15l32 14M15 37L29 7M10 9Q16 21 39 21M5 23Q26 24 34 35"/><path d="M22 0l2 5-2 4-2-4zM22 44l2-5-2-4-2 4zM0 22l5 2 4-2-4-2zm44 0-5 2-4-2 4-2z" fill="currentColor"/></svg><h1>時の地図帳</h1><span>世界史 5400年</span></div>
+ <nav>
+  <button id="search" aria-label="国・王朝を検索"><i data-i="search"></i><span>国・王朝を検索</span></button>
+  <button id="chapters" aria-label="時代を選ぶ"><i data-i="book"></i><span>時代を選ぶ</span></button>
+  <button id="help" aria-label="使い方と出典" title="使い方と出典"><i data-i="info"></i></button>
+ </nav>
+</header>
+<main>
+ <canvas id="map" aria-label="世界の歴史地図。ドラッグで移動、ホイールやピンチで拡大縮小できます。"></canvas>
+ <div id="loading">地図を読み込んでいます…</div>
+ <div class="date">
+   <button id="year" title="年を入力"><span id="period"></span><span class="large"><span id="number">1259</span><small>年</small><i data-i="edit"></i></span></button>
+   <div class="count">地図上の国 <b id="count"></b></div>
+ </div>
+ <aside id="rank">
+  <button id="toggle" aria-expanded="true"><i data-i="bars"></i>領土面積 上位5か国<i data-i="down"></i></button>
+  <div id="ranking"></div>
+ </aside>
+ <div id="compass" aria-hidden="true">
+ <svg viewBox="-45 -58 90 103"><text y="-43" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">N</text>
+ <circle r="28"/><circle r="25" stroke-dasharray="1 3.36" stroke-width="3"/><circle r="21"/>
+ <g id="petal"><path d="M0 -39L6 -6L0 0 -6 -6Z" fill="#16252b"/><path d="M0 -39L6 -6L0 0Z" fill="currentColor"/></g>
+ <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+ <g transform="rotate(45) scale(.64)"><use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/></g>
+ <circle r="4" fill="#18242b"/></svg>
+ </div>
+ <div class="tools">
+ <button id="layer" title="地図の表示設定" aria-label="地図の表示設定"><i data-i="layer"></i></button>
+ <button id="globe" title="世界全体を表示" aria-label="世界全体を表示"><i data-i="globe"></i></button>
+ <div><button id="plus" aria-label="拡大" title="拡大"><i data-i="plus"></i></button><button id="minus" aria-label="縮小" title="縮小"><i data-i="minus"></i></button></div>
+ </div>
+ <div id="settings" hidden><label><input type="checkbox" id="names" checked>国名</label><label><input type="checkbox" id="lines" checked>緯度・経度線</label><label><input type="checkbox" id="borders" checked>領土の色分け</label><button id="home">最初の表示範囲に戻す</button></div>
+ <section id="detail" hidden></section>
+ <div id="tip" hidden></div>
+</main>
+<footer>
+ <div class="row">
+  <div class="playback">
+   <button id="prev" aria-label="1年戻る" title="1年戻る（←）"><i data-i="prev"></i></button>
+   <button id="play" aria-label="再生" title="再生・停止（スペース）"><i data-i="play"></i></button>
+   <button id="next" aria-label="1年進む" title="1年進む（→）"><i data-i="next"></i></button>
+   <div class="speed"><select id="speed" aria-label="再生速度"><option value="1">1年 / 秒</option><option value="5">5年 / 秒</option><option selected value="10">10年 / 秒</option><option value="50">50年 / 秒</option><option value="100">100年 / 秒</option></select><i data-i="down"></i></div>
+  </div>
+  <a id="video" target="_blank" rel="noopener noreferrer" title="動画の関連する章を開く"><i data-i="video"></i><span id="chapter"></span><i data-i="external"></i></a>
+  <div id="span"><button value="5423">全期間</button><button value="1000">1000年</button><button value="100">100年</button></div>
+ </div>
+ <div id="track"><div id="ticks"></div><div id="rail"><div></div><b></b></div><input type="range" id="seek" step="1" aria-label="表示年"><output id="preview" hidden></output></div>
+</footer>
+<dialog id="dialog"><div class="heading"><h2></h2><button id="close" aria-label="閉じる"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<script src="./borders.js"></script><script src="./ja.js"></script><script src="./atlas.js"></script>
+</body>
+</html>
