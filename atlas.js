@@ -218,7 +218,8 @@ function ticks(){
  const t=$('ticks');t.replaceChildren();let step=span===5423?500:span===1000?100:10;
  if(t.clientWidth<840)step*=2;
  if(t.clientWidth<490)step*=2;
- let gap=t.clientWidth/span,edge=t.clientWidth<500?60:82;
+ // Reserve room for full endpoint years, including the 紀元前 prefix.
+ let gap=t.clientWidth/span,edge=t.clientWidth<500?96:112;
  function tick(i,major,txt,cls=''){
   const b=document.createElement('b');b.style.left=(i-lo)*100/span+'%';if(major)b.className='major';t.append(b);
   if(txt){let s=document.createElement('span');s.style.left=b.style.left;s.className=cls;s.textContent=txt;t.append(s)}
